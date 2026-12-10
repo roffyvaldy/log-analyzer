@@ -1,0 +1,8 @@
+Dec 10 08:01:12 router1 INFO interface ether1 link up
+Dec 10 08:03:40 router1 WARNING high cpu usage 87%
+Dec 10 08:05:02 router1 ERROR bgp session to 192.0.2.1 down
+Dec 10 08:05:30 router1 INFO bgp session to 192.0.2.1 established
+Dec 10 08:09:15 olt1 WARNING onu 1/1/3 rx power low
+Dec 10 08:11:44 olt1 ERROR onu 1/1/7 los
+Dec 10 08:12:10 router1 ERROR ntp sync failed
+Dec 10 08:15:00 router1 INFO config backup done
