@@ -1,11 +1,13 @@
-error = 0
+counts = {"ERROR": 0, "WARNING": 0, "INFO": 0}
 
 with open("sample.log") as f:
     for line in f:
         line = line.strip()
         if not line:
             continue
-        if "ERROR" in line:
-            error += 1
+        for level in counts:
+            if level in line:
+                counts[level] += 1
 
-print(f"ERROR: {error}")
+for level, total in counts.items():
+    print(f"{level}: {total}")
