@@ -1,3 +1,5 @@
+import json
+
 counts = {"ERROR": 0, "WARNING": 0, "INFO": 0}
 
 with open("sample.log") as f:
@@ -11,3 +13,6 @@ with open("sample.log") as f:
 
 for level, total in counts.items():
     print(f"{level}: {total}")
+
+with open("summary.json", "w") as out:
+    json.dump(counts, out, indent=2)
