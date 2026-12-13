@@ -1,6 +1,6 @@
 import json
 
-counts = {"ERROR": 0, "WARNING": 0, "INFO": 0}
+counts = {"ERROR": 0, "WARNING": 0, "INFO": 0, "DEBUG": 0}
 
 with open("sample.log") as f:
     for line in f:
