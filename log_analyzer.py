@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 
 parser = argparse.ArgumentParser(description="Hitung jumlah tiap level di file log")
 parser.add_argument("logfile", help="path file log yang dianalisa")
@@ -8,14 +9,21 @@ args = parser.parse_args()
 
 counts = {"ERROR": 0, "WARNING": 0, "INFO": 0, "CRITICAL": 0, "DEBUG": 0}
 
-with open(args.logfile) as f:
-    for line in f:
-        line = line.strip()
-        if not line:
-            continue
-        for level in counts:
-            if level in line:
-                counts[level] += 1
+try:
+    with open(args.logfile) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            for level in counts:
+                if level in line:
+                    counts[level] += 1
+except FileNotFoundError:
+    print(f"Error: file '{args.logfile}' tidak ditemukan", file=sys.stderr)
+    sys.exit(1)
+except PermissionError:
+    print(f"Error: tidak punya izin membaca '{args.logfile}'", file=sys.stderr)
+    sys.exit(1)
 
 for level, total in counts.items():
     print(f"{level}: {total}")
