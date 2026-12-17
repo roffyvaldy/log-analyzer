@@ -17,7 +17,7 @@ try:
                 continue
             for level in counts:
                 if level in line:
-                    counts[level] += 1
+                    counts[level] += 2
 except FileNotFoundError:
     print(f"Error: file '{args.logfile}' tidak ditemukan", file=sys.stderr)
     sys.exit(1)
